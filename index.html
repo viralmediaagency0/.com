@@ -1988,6 +1988,13 @@ footer::before {
   .clock-center-date .clock-date,
   .clock-center-date .clock-hijri { font-size: .53rem !important; }
 }
+
+        .second-verse {
+            display: flex;
+            width: fit-content;
+            max-width: 100%;
+            margin-top: 9px;
+        }
 </style>
 </head>
 <body>
@@ -1999,35 +2006,6 @@ footer::before {
         <span><i class="fa-solid fa-hand-holding-heart"></i> جمعية خيرية غير ربحية</span>
     </div>
 
-
-    <section class="world-clock-strip" aria-label="الوقت في مصر والسعودية والتاريخ الحالي">
-        <div class="world-clock-inner">
-            <div class="clock-heading"><i class="fa-regular fa-calendar-days"></i> التاريخ والوقت الآن</div>
-
-            <!-- السعودية: الاسم والساعة فقط، بدون تاريخ -->
-            <div class="clock-city" id="saudiClock" aria-live="off">
-                <span class="clock-city-name"><i class="fa-solid fa-location-dot"></i> السعودية</span>
-                <span class="clock-time" id="saudiTime">--:--:--</span>
-            </div>
-
-            <!-- تاريخ مصر الميلادي والهجري في منتصف الشريط -->
-            <div class="clock-center-date" aria-label="التاريخ في مصر">
-                <span class="clock-date" id="egyptGregorian">جاري تحميل التاريخ...</span>
-                <span class="clock-hijri" id="egyptHijri"></span>
-            </div>
-
-            <!-- مصر: الاسم والساعة فقط -->
-            <div class="clock-city" id="egyptClock" aria-live="off">
-                <span class="clock-city-name"><i class="fa-solid fa-location-dot"></i> مصر</span>
-                <span class="clock-time" id="egyptTime">--:--:--</span>
-            </div>
-        </div>
-    </section>
-
-    <div class="dhikr-banner">
-        <p>﴿ وَافْعَلُوا الْخَيْرَ لَعَلَّكُمْ تُفْلِحُونَ ﴾</p>
-        <div class="dhikr-sub">سبحان الله وبحمده، سبحان الله العظيم</div>
-    </div>
 
     <header>
         <div class="nav-container">
@@ -2073,6 +2051,34 @@ footer::before {
         <a href="#" onclick="openModal(); toggleMobileMenu();"><i class="fa-solid fa-envelope"></i> تواصل معنا</a>
     </div>
 
+    <section class="world-clock-strip" aria-label="الوقت في مصر والسعودية والتاريخ الحالي">
+        <div class="world-clock-inner">
+            <div class="clock-heading"><i class="fa-regular fa-calendar-days"></i> التاريخ والوقت الآن</div>
+
+            <!-- السعودية: الاسم والساعة فقط، بدون تاريخ -->
+            <div class="clock-city" id="saudiClock" aria-live="off">
+                <span class="clock-city-name"><i class="fa-solid fa-location-dot"></i> السعودية</span>
+                <span class="clock-time" id="saudiTime">--:--:--</span>
+            </div>
+
+            <!-- تاريخ مصر الميلادي والهجري في منتصف الشريط -->
+            <div class="clock-center-date" aria-label="التاريخ في مصر">
+                <span class="clock-date" id="egyptGregorian">جاري تحميل التاريخ...</span>
+                <span class="clock-hijri" id="egyptHijri"></span>
+            </div>
+
+            <!-- مصر: الاسم والساعة فقط -->
+            <div class="clock-city" id="egyptClock" aria-live="off">
+                <span class="clock-city-name"><i class="fa-solid fa-location-dot"></i> مصر</span>
+                <span class="clock-time" id="egyptTime">--:--:--</span>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
     <section class="welcome-banner reveal" id="home">
         <div class="cert-strip">
             <i class="fa-solid fa-certificate"></i>
@@ -2082,11 +2088,14 @@ footer::before {
         <div class="shine"></div>
         <div class="watermark" id="watermark">جمعية الخير والتقدم للتنمية</div>
         <div class="welcome-content">
-            <h2>بِسْمِ اللَّهِ نبدأ... مرحباً بكم في جمعية الخير والتقدم</h2>
+            <h2>جمعية الخير والتقدم</h2>
             <p>من أول سهم خير حتى بناء مجتمع متكافل — نعمل معاً لإدارة وتوجيه أوجه الخير في مكان واحد.</p>
             <div class="reg-badge">
                 <i class="fa-solid fa-hand-holding-heart"></i>
                 ﴿ وَمَا تُقَدِّمُوا لِأَنفُسِكُم مِّنْ خَيْرٍ تَجِدُوهُ عِندَ اللَّهِ ﴾
+            </div>
+            <div class="reg-badge second-verse">
+                ﴿ وَافْعَلُوا الْخَيْرَ لَعَلَّكُمْ تُفْلِحُونَ ﴾
             </div>
             <div class="hero-cta-row">
                 <button class="hero-btn-white" onclick="openModal()">
