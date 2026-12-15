@@ -1891,6 +1891,103 @@ footer::before {
 /* Brand palette: deep navy, teal, green and white only. */
 :root { --accent-gold: #159c9b !important; }
 
+
+
+/* Clock strip update: Saudi date removed; Egypt date centered. */
+.world-clock-strip {
+  padding: 6px 12px !important;
+  background: linear-gradient(110deg, #082f49, #0b5264) !important;
+  border-bottom: 1px solid rgba(21,156,155,.5) !important;
+}
+.world-clock-inner {
+  width: 100%;
+  max-width: 980px !important;
+  margin: 0 auto;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) !important;
+  grid-template-areas:
+    "heading heading heading"
+    "saudi date egypt";
+  align-items: center;
+  justify-items: center;
+  column-gap: 12px !important;
+  row-gap: 2px !important;
+  direction: ltr;
+}
+.clock-heading {
+  grid-area: heading;
+  justify-self: center;
+  text-align: center;
+  font-size: .74rem !important;
+  line-height: 1.35;
+  margin-bottom: 1px;
+}
+.clock-city {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0 !important;
+  min-width: 0;
+  text-align: center;
+  direction: rtl;
+}
+#saudiClock { grid-area: saudi; }
+#egyptClock { grid-area: egypt; }
+.clock-city-name {
+  grid-row: auto !important;
+  color: #9ce4df !important;
+  font-size: .78rem !important;
+  line-height: 1.35;
+}
+.clock-time {
+  font-size: .91rem !important;
+  line-height: 1.35;
+  text-align: center !important;
+}
+.clock-center-date {
+  grid-area: date;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  text-align: center;
+  direction: rtl;
+  gap: 1px;
+  line-height: 1.4;
+}
+.clock-center-date .clock-date,
+.clock-center-date .clock-hijri {
+  display: block;
+  font-size: .67rem !important;
+  line-height: 1.4 !important;
+  white-space: normal;
+  text-align: center;
+}
+.clock-center-date .clock-hijri { color: rgba(255,255,255,.86) !important; }
+.clock-divider { display: none !important; }
+@media (max-width: 760px) {
+  .world-clock-strip { padding: 5px 7px !important; }
+  .world-clock-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) !important;
+    grid-template-areas: "heading heading heading" "saudi date egypt";
+    column-gap: 4px !important;
+    row-gap: 2px !important;
+  }
+  .clock-heading { font-size: .69rem !important; }
+  .clock-city-name { font-size: .72rem !important; }
+  .clock-time { font-size: .82rem !important; }
+  .clock-center-date .clock-date,
+  .clock-center-date .clock-hijri { font-size: .59rem !important; }
+}
+@media (max-width: 380px) {
+  .world-clock-inner { column-gap: 2px !important; }
+  .clock-city-name { font-size: .67rem !important; }
+  .clock-time { font-size: .75rem !important; }
+  .clock-center-date .clock-date,
+  .clock-center-date .clock-hijri { font-size: .53rem !important; }
+}
 </style>
 </head>
 <body>
@@ -1903,21 +2000,26 @@ footer::before {
     </div>
 
 
-    <section class="world-clock-strip" aria-label="التاريخ والوقت في مصر والسعودية">
+    <section class="world-clock-strip" aria-label="الوقت في مصر والسعودية والتاريخ الحالي">
         <div class="world-clock-inner">
             <div class="clock-heading"><i class="fa-regular fa-calendar-days"></i> التاريخ والوقت الآن</div>
-            <div class="clock-city" id="egyptClock" aria-live="off">
-                <span class="clock-city-name"><i class="fa-solid fa-location-dot"></i> مصر</span>
-                <span class="clock-time" id="egyptTime">--:--:--</span>
-                <span class="clock-date" id="egyptGregorian">جاري تحميل التاريخ...</span>
-                <span class="clock-hijri" id="egyptHijri"></span>
-            </div>
-            <div class="clock-divider" aria-hidden="true"></div>
+
+            <!-- السعودية: الاسم والساعة فقط، بدون تاريخ -->
             <div class="clock-city" id="saudiClock" aria-live="off">
                 <span class="clock-city-name"><i class="fa-solid fa-location-dot"></i> السعودية</span>
                 <span class="clock-time" id="saudiTime">--:--:--</span>
-                <span class="clock-date" id="saudiGregorian">جاري تحميل التاريخ...</span>
-                <span class="clock-hijri" id="saudiHijri"></span>
+            </div>
+
+            <!-- تاريخ مصر الميلادي والهجري في منتصف الشريط -->
+            <div class="clock-center-date" aria-label="التاريخ في مصر">
+                <span class="clock-date" id="egyptGregorian">جاري تحميل التاريخ...</span>
+                <span class="clock-hijri" id="egyptHijri"></span>
+            </div>
+
+            <!-- مصر: الاسم والساعة فقط -->
+            <div class="clock-city" id="egyptClock" aria-live="off">
+                <span class="clock-city-name"><i class="fa-solid fa-location-dot"></i> مصر</span>
+                <span class="clock-time" id="egyptTime">--:--:--</span>
             </div>
         </div>
     </section>
