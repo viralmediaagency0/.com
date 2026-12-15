@@ -1995,6 +1995,41 @@ footer::before {
             max-width: 100%;
             margin-top: 9px;
         }
+
+
+        /* تنويه توثيق التبرعات */
+        .donation-receipt-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 12px;
+            padding: 9px 17px;
+            max-width: 100%;
+            border: 1px solid rgba(141, 224, 217, .7);
+            border-radius: 12px;
+            background: rgba(21, 156, 155, .2);
+            color: #ffffff;
+            font-size: .92rem;
+            font-weight: 800;
+            line-height: 1.7;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, .1);
+        }
+        .donation-receipt-badge i {
+            color: #8de0d9;
+            font-size: 1.05rem;
+            flex: 0 0 auto;
+        }
+        @media (max-width: 600px) {
+            .donation-receipt-badge {
+                display: flex;
+                width: fit-content;
+                margin-inline: 0;
+                padding: 7px 11px;
+                font-size: .78rem;
+            }
+        }
+
 </style>
 </head>
 <body>
@@ -2088,7 +2123,7 @@ footer::before {
         <div class="shine"></div>
         <div class="watermark" id="watermark">جمعية الخير والتقدم للتنمية</div>
         <div class="welcome-content">
-            <h2>جمعية الخير والتقدم</h2>
+            <h2>جمعية الخير والتقدم للتنمية</h2>
             <p>من أول سهم خير حتى بناء مجتمع متكافل — نعمل معاً لإدارة وتوجيه أوجه الخير في مكان واحد.</p>
             <div class="reg-badge">
                 <i class="fa-solid fa-hand-holding-heart"></i>
@@ -2096,6 +2131,10 @@ footer::before {
             </div>
             <div class="reg-badge second-verse">
                 ﴿ وَافْعَلُوا الْخَيْرَ لَعَلَّكُمْ تُفْلِحُونَ ﴾
+            </div>
+            <div class="donation-receipt-badge" role="note" aria-label="توثيق التبرعات">
+                <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                جميع التبرعات موثقة بإيصالات معتمدة
             </div>
             <div class="hero-cta-row">
                 <button class="hero-btn-white" onclick="openModal()">
