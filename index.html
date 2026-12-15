@@ -2162,7 +2162,7 @@ footer::before {
             <span><i class="fa-solid fa-scale-balanced"></i> السداد عن الغارمين</span>
             <span><i class="fa-solid fa-droplet"></i> سقيا الماء والبرادات</span>
             <span><i class="fa-solid fa-mosque"></i> صيانة المساجد</span>
-            <span><i class="fa-solid fa-moon"></i> تفطير الصائمين</span>
+            <span><i class="fa-solid fa-moon"></i> إفطار الصائمين</span>
             <span><i class="fa-solid fa-sheep"></i> المساهمة في الأضاحي</span>
             <span><i class="fa-solid fa-baby"></i> توزيع عقيقة</span>
             <span><i class="fa-solid fa-snowflake"></i> توزيع بطانيات الشتاء</span>
@@ -2179,7 +2179,7 @@ footer::before {
             <span><i class="fa-solid fa-scale-balanced"></i> السداد عن الغارمين</span>
             <span><i class="fa-solid fa-droplet"></i> سقيا الماء والبرادات</span>
             <span><i class="fa-solid fa-mosque"></i> صيانة المساجد</span>
-            <span><i class="fa-solid fa-moon"></i> تفطير الصائمين</span>
+            <span><i class="fa-solid fa-moon"></i> إفطار الصائمين</span>
             <span><i class="fa-solid fa-sheep"></i> المساهمة في الأضاحي</span>
             <span><i class="fa-solid fa-baby"></i> توزيع عقيقة</span>
             <span><i class="fa-solid fa-snowflake"></i> توزيع بطانيات الشتاء</span>
@@ -2262,11 +2262,11 @@ footer::before {
                 <div class="share-icon"><i class="fa-solid fa-mosque"></i></div>
                 <div class="share-title">صيانة المساجد</div>
             </div>
-            <div class="share-item reveal" onclick="inquireItem(event, 'تفطير الصائمين')">
+            <div class="share-item reveal" onclick="inquireItem(event, 'إفطار الصائمين')">
                 <div class="card-shine"></div>
                 <span class="share-num">١٢</span>
                 <div class="share-icon"><i class="fa-solid fa-moon"></i></div>
-                <div class="share-title">تفطير الصائمين</div>
+                <div class="share-title">إفطار الصائمين</div>
             </div>
             <div class="share-item reveal" onclick="inquireItem(event, 'المساهمة في الأضاحي')">
                 <div class="card-shine"></div>
@@ -2453,34 +2453,29 @@ footer::before {
             </div>
             <h3>استفسار عن بند خيري</h3>
             <p>لقد اخترت الاستفسار والمشاركة في بند: <strong id="selectedItemText" style="color: var(--primary-teal);"></strong></p>
-            <p style="font-size: 0.9rem; margin-bottom: 20px;">اختر طريقة التواصل المفضلة لإرسال الاستفسار تلقائياً:</p>
+            <p style="font-size: 0.9rem; margin-bottom: 20px;">اختر وسيلة التواصل المناسبة، وسيتم فتح البريد بالطريقة الأنسب لجهازك.</p>
 
             <button type="button" class="info-btn wa-btn" onclick="sendItemInquiryWhatsApp()">
                 <i class="fa-brands fa-whatsapp"></i>
                 إرسال الاستفسار عبر واتساب
             </button>
-            <button type="button" class="info-btn email-btn" onclick="sendItemInquiryGmail()">
-                <i class="fa-brands fa-google"></i>
-                إرسال عبر موقع Gmail
-            </button>
-            <button type="button" class="info-btn mailto-btn" onclick="sendItemInquiryMailto()">
-                <i class="fa-solid fa-envelope-open-text"></i>
-                إرسال عبر برنامج البريد
+            <button type="button" class="info-btn email-btn" onclick="sendItemInquiryEmail()" aria-label="إرسال الاستفسار عبر البريد الإلكتروني">
+                <i class="fa-solid fa-envelope"></i>
+                إرسال الاستفسار عبر البريد الإلكتروني
             </button>
         </div>
     </div>
 
     <div class="floating-buttons">
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=AlkhairTqDev@gmail.com&su=استفسار%20بخصوص%20جمعية%20الخير%20والتقدم" 
-           target="_blank" rel="noopener noreferrer" class="float-btn gmail-float" title="تواصل عبر جيميل">
-            <svg viewBox="0 0 48 36" xmlns="http://www.w3.org/2000/svg">
+        <button type="button" class="float-btn gmail-float" onclick="sendGeneralEmail()" title="تواصل عبر البريد الإلكتروني" aria-label="تواصل عبر البريد الإلكتروني">
+            <svg viewBox="0 0 48 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M3 6v26c0 1.66 1.34 3 3 3h6V15L3 6z" fill="#4285F4"/>
                 <path d="M36 15v20h6c1.66 0 3-1.34 3-3V6l-9 9z" fill="#34A853"/>
                 <path d="M36 6v9l9-9h-6c-1.1 0-2.1.38-3 1z" fill="#FBBC05"/>
                 <path d="M3 6l18 13.5L39 6c-.9-.62-1.9-1-3-1H6c-1.1 0-2.1.38-3 1z" fill="#EA4335"/>
                 <path d="M3 6v9l12 9V15L3 6z" fill="#C5221F"/>
             </svg>
-        </a>
+        </button>
         <button class="float-btn whatsapp-float" onclick="sendViaWhatsApp()" title="تواصل عبر واتساب" aria-label="تواصل عبر واتساب">
             <i class="fa-brands fa-whatsapp"></i>
         </button>
@@ -2741,16 +2736,36 @@ footer::before {
             window.open(`https://wa.me/201007133885?text=${text}`, '_blank');
         }
 
-        function sendItemInquiryGmail() {
-            const subject = encodeURIComponent(`استفسار عن بند: ${selectedItem}`);
-            const body = encodeURIComponent(`السلام عليكم،\n\nأرغب في الاستفسار والمشاركة في بند: ${selectedItem}\n\nوشكراً لكم.`);
-            window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=AlkhairTqDev@gmail.com&su=${subject}&body=${body}`, '_blank');
+        // يفتح Gmail على أجهزة الكمبيوتر، وتطبيق البريد الافتراضي على الهواتف.
+        function openAdaptiveEmail(subjectText, bodyText) {
+            const subject = encodeURIComponent(subjectText);
+            const body = encodeURIComponent(bodyText);
+            const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+                || (navigator.maxTouchPoints > 1 && window.matchMedia('(max-width: 900px)').matches);
+
+            if (isMobile) {
+                // يسلّم الرسالة لتطبيق البريد المثبّت أو المعتمد على الهاتف.
+                window.location.href = `mailto:AlkhairTqDev@gmail.com?subject=${subject}&body=${body}`;
+                return;
+            }
+
+            // على المتصفح المكتبي: افتح صفحة إنشاء رسالة في Gmail.
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=AlkhairTqDev%40gmail.com&su=${subject}&body=${body}`;
+            const gmailWindow = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+            if (!gmailWindow) window.location.href = `mailto:AlkhairTqDev@gmail.com?subject=${subject}&body=${body}`;
         }
 
-        function sendItemInquiryMailto() {
-            const subject = encodeURIComponent(`استفسار عن بند: ${selectedItem}`);
-            const body = encodeURIComponent(`السلام عليكم،\n\nأرغب في الاستفسار والمشاركة في بند: ${selectedItem}\n\nوشكراً لكم.`);
-            window.location.href = `mailto:AlkhairTqDev@gmail.com?subject=${subject}&body=${body}`;
+        function sendItemInquiryEmail() {
+            const subject = `استفسار عن بند: ${selectedItem}`;
+            const body = `السلام عليكم،\n\nأرغب في الاستفسار والمشاركة في بند: ${selectedItem}\n\nوشكراً لكم.`;
+            openAdaptiveEmail(subject, body);
+        }
+
+        function sendGeneralEmail() {
+            openAdaptiveEmail(
+                'استفسار بخصوص جمعية الخير والتقدم للتنمية',
+                'السلام عليكم،\n\nأرغب في التواصل مع جمعية الخير والتقدم للتنمية.\n\nوشكراً لكم.'
+            );
         }
 
         document.getElementById('contactModal').addEventListener('click', function(e) {
