@@ -2817,5 +2817,88 @@ footer::before {
         }
     </script>
 
+<!-- تحسينات موقع جمعية الخير والتقدم: الصق الملف كله قبل </body> مباشرة -->
+<style>
+  body.modal-open { overflow: hidden; }
+  .contact-form .hint { font-weight: 400; color: var(--text-light); }
+</style>
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const $$ = s => document.querySelectorAll(s);
+  const menu = $('#mobileMenu'), menuBtn = $('.mobile-menu-btn'), header = $('header');
+
+  /* 1) قائمة الموبايل: تظهر تحت الهيدر مباشرة */
+  function placeMenu() { menu.style.top = header.getBoundingClientRect().bottom + 'px'; }
+  menuBtn.addEventListener('click', placeMenu);
+  addEventListener('scroll', () => menu.classList.contains('active') && placeMenu(), { passive: true });
+  addEventListener('resize', placeMenu);
+  function closeMenu() { if (menu.classList.contains('active')) toggleMobileMenu(); }
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+  });
+
+  /* 2) بنود الخير تعمل بلوحة المفاتيح وقارئ الشاشة */
+  $$('.share-item').forEach(card => {
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
+  });
+
+  /* 3) النوافذ: إغلاق بزر Esc، منع تحريك الخلفية، وإرجاع التركيز */
+  $$('.modal-overlay').forEach(m => {
+    const box = m.querySelector('.modal-box'), close = m.querySelector('.close-modal');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', m.querySelector('h3').textContent);
+    close.setAttribute('aria-label', 'إغلاق');
+    let last, open = false;
+    new MutationObserver(() => {
+      const now = m.classList.contains('active');
+      if (now === open) return;
+      open = now;
+      document.body.classList.toggle('modal-open', !!$('.modal-overlay.active'));
+      if (now) { last = document.activeElement; setTimeout(() => close.focus(), 50); }
+      else if (last) last.focus();
+    }).observe(m, { attributes: true, attributeFilter: ['class'] });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    closeModal(); closeItemModal(); closeMenu();
+  });
+
+  /* 4) الأسئلة الشائعة: توضيح حالة الفتح لقارئ الشاشة */
+  const faq = $$('.faq-question');
+  const syncFaq = () => faq.forEach(b =>
+    b.setAttribute('aria-expanded', b.parentElement.classList.contains('active')));
+  faq.forEach(b => b.addEventListener('click', syncFaq));
+  syncFaq();
+
+  /* 5) حقل هاتف اختياري في نموذج التواصل */
+  $('#messageText').closest('.input-group').insertAdjacentHTML('beforebegin',
+    '<div class="input-group"><label for="senderPhone">رقم الهاتف <span class="hint">(اختياري)</span></label>' +
+    '<input type="tel" id="senderPhone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"></div>');
+
+  /* 6) أيقونة الأضاحي في الشريط المتحرك، وتوحيد اسم رابط الخطوات */
+  $$('.fa-sheep').forEach(i => i.classList.replace('fa-sheep', 'fa-cow'));
+  $$('a[href="#steps"]').forEach(a => a.lastChild.textContent = ' كيف تساهم؟');
+
+  /* 7) أيقونة التبويب وبيانات الجمعية لمحركات البحث */
+  const icon = document.createElement('link');
+  icon.rel = 'icon'; icon.href = 'logo.png';
+  const ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'NGO',
+    name: 'جمعية الخير والتقدم للتنمية',
+    email: 'AlkhairTqDev@gmail.com', telephone: '+201007133885',
+    sameAs: [...$$('.footer-social a')].map(a => a.href)
+  });
+  document.head.append(icon, ld);
+})();
+</script>
+
 </body>
 </html>
